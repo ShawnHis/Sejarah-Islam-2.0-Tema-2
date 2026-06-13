@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerbang Khazanah Intelektual Islam - STPM Tingkatan 6</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cinzel for premium headers, Plus Jakarta Sans for high-legibility body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        islamic: {
+                            deep: '#03071e', // Ultra dark blue
+                            navy: '#0a192f', // Rich dark navy
+                            accent: '#1e3a8a', // Royal blue
+                            gold: '#d4af37', // Shimmering Gold
+                            goldlight: '#f59e0b', // Bright gold
+                            white: '#f8fafc', // Premium white
+                        }
+                    },
+                    boxShadow: {
+                        gold: '0 4px 20px -2px rgba(212, 175, 55, 0.25)',
+                        goldglow: '0 0 15px rgba(212, 175, 55, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Premium custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a192f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f59e0b;
+        }
+
+        /* Perspective for 3D Flashcard Flip */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Arabesque geometric background grid */
+        .bg-arabesque {
+            background-color: #03071e;
+            background-image: radial-gradient(circle at 100% 150%, #0a192f 24%, #03071e 25%, #03071e 28%, #0a192f 29%, #0a192f 36%, #03071e 36%, #03071e 40%, #0a192f 41%, #0a192f 48%, #03071e 49%);
+            background-size: 40px 40px;
+        }
+
+        /* Keyframe Pulse Glow */
+        @keyframes gold-pulse {
+            0%, 100% { transform: scale(1); filter: drop-shadow(0 0 2px rgba(212,175,55,0.4)); }
+            50% { transform: scale(1.05); filter: drop-shadow(0 0 12px rgba(212,175,55,0.8)); }
+        }
+        .animate-gold-pulse {
+            animation: gold-pulse 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-arabesque text-islamic-white font-sans min-h-screen flex flex-col selection:bg-islamic-gold selection:text-islamic-deep">
+
+    <!-- Floating Notification System (Alternative to alert) -->
+    <div id="custom-toast" class="fixed top-5 right-5 z-[9999] transform translate-y-[-100px] opacity-0 transition-all duration-500 ease-out max-w-sm w-full bg-islamic-navy border-2 border-islamic-gold p-4 rounded-xl shadow-gold flex items-center gap-3">
+        <div id="toast-icon-wrapper" class="w-10 h-10 rounded-lg flex items-center justify-center bg-islamic-gold/10 text-islamic-gold">
+            <i class="fa-solid id-toast-icon"></i>
+        </div>
+        <div>
+            <h4 id="toast-title" class="font-bold text-sm text-islamic-gold uppercase">Makluman</h4>
+            <p id="toast-message" class="text-xs text-slate-300 mt-0.5">Mesej pemberitahuan sistem.</p>
+        </div>
+    </div>
+
+    <!-- Top premium navigation and banner -->
+    <header class="border-b-2 border-islamic-gold/40 bg-islamic-deep/90 backdrop-blur-md sticky top-0 z-50 shadow-gold">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col lg:flex-row items-center justify-between gap-4">
+            <!-- Brand & Logos -->
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-gradient-to-br from-islamic-gold to-yellow-600 text-islamic-deep rounded-xl font-black shadow-md shadow-islamic-gold/20 flex items-center justify-center relative group">
+                    <span class="font-serif text-lg tracking-wider">STPM</span>
+                    <div class="absolute -inset-0.5 bg-islamic-gold rounded-xl blur opacity-30 group-hover:opacity-60 transition duration-300"></div>
+                </div>
+                <div>
+                    <h1 class="font-serif text-lg md:text-2xl font-black tracking-wide text-islamic-gold flex items-center gap-2">
+                        <span>KHAZANAH INTELEKTUAL ISLAM</span>
+                        <span class="text-xs md:text-sm px-2 py-0.5 bg-islamic-accent/60 text-white border border-islamic-gold/30 rounded-md font-sans">TEMA 2</span>
+                    </h1>
+                    <p class="text-[10px] md:text-xs text-slate-300 font-medium tracking-wide">Penerokaan Sains, Falsafah, Perubatan & Sumbangan Tamadun Agung</p>
+                </div>
+            </div>
+            
+            <!-- Tab controllers -->
+            <nav class="flex flex-wrap items-center justify-center bg-islamic-navy/90 p-1 rounded-xl border border-islamic-gold/20 gap-1 overflow-x-auto max-w-full">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 bg-islamic-gold text-islamic-deep shadow-md">
+                    <i class="fa-solid fa-chart-pie"></i> Utama
+                </button>
+                <button onclick="switchTab('garis-masa')" id="tab-garis-masa" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-timeline"></i> Garis Masa
+                </button>
+                <button onclick="switchTab('peta')" id="tab-peta" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-map-location-dot"></i> Peta Ilmu
+                </button>
+                <button onclick="switchTab('kad-imbas')" id="tab-kad-imbas" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-book-open"></i> Kad Imbas
+                </button>
+                <button onclick="switchTab('padanan')" id="tab-padanan" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-circle-nodes"></i> Padanan Tokoh
+                </button>
+                <button onclick="switchTab('seret-lepas')" id="tab-seret-lepas" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-arrows-spin"></i> Kategorisasi
+                </button>
+                <button onclick="switchTab('kuiz')" id="tab-kuiz" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-graduation-cap"></i> Uji Minda
+                </button>
+                <button onclick="switchTab('kbat')" id="tab-kbat" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white">
+                    <i class="fa-solid fa-brain"></i> KBAT
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-8 relative">
+        
+        <!-- Background motifs visually representing ancient Islamic patterns -->
+        <div class="absolute inset-0 pointer-events-none opacity-5 flex items-center justify-center overflow-hidden">
+            <svg class="w-[800px] h-[800px] text-islamic-gold" viewBox="0 0 100 100">
+                <!-- Arabesque Star Geometries -->
+                <polygon points="50,0 65,35 100,50 65,65 50,100 35,65 0,50 35,35" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <polygon points="50,10 60,40 90,50 60,60 50,90 40,60 10,50 40,40" fill="none" stroke="currentColor" stroke-width="0.3" opacity="0.7"/>
+                <circle cx="50" cy="50" r="15" fill="none" stroke="currentColor" stroke-width="0.5"/>
+                <circle cx="50" cy="50" r="30" fill="none" stroke="currentColor" stroke-width="0.2"/>
+            </svg>
+        </div>
+
+        <!-- ================= SECTION 0: UTAMA (DASHBOARD & OVERALL SCORE) ================= -->
+        <section id="view-dashboard" class="tab-view space-y-8">
+            <!-- Hero banner with premium mosque visuals and typography -->
+            <div class="relative bg-gradient-to-br from-islamic-navy to-islamic-deep border-2 border-islamic-gold rounded-3xl p-6 md:p-10 shadow-gold overflow-hidden">
+                <div class="absolute top-0 right-0 p-8 opacity-10 pointer-events-none hidden md:block">
+                    <i class="fa-solid fa-mosque text-[180px] text-islamic-gold"></i>
+                </div>
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-block px-3 py-1 bg-islamic-gold/10 border border-islamic-gold/40 text-islamic-gold rounded-full text-xs font-bold tracking-widest uppercase">
+                        Sains & Perkembangan Intelektual
+                    </span>
+                    <h2 class="text-3xl md:text-5xl font-serif font-black tracking-wide text-white leading-tight">
+                        Pintu Gerbang <br><span class="text-islamic-gold">Kecemerlangan Ilmu STPM</span>
+                    </h2>
+                    <p class="text-sm md:text-base text-slate-300 leading-relaxed">
+                        Sistem pembelajaran digital premium ini direka khas berasaskan silibus Sejarah Islam Tingkatan 6 (Tema 2). Terokai peristiwa pengaliran ilmu, analisis sumbangan tokoh intelek terulung, dan uji penguasaan akademik anda untuk merangkul <strong class="text-islamic-gold">Gred A</strong> dalam STPM.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3">
+                        <button onclick="switchTab('garis-masa')" class="px-5 py-2.5 bg-islamic-gold hover:bg-islamic-goldlight text-islamic-deep font-bold rounded-xl shadow-md transition-all flex items-center gap-2 text-sm">
+                            <i class="fa-solid fa-play"></i> Mulakan Kembara Ilmu
+                        </button>
+                        <a href="#progres-section" class="px-5 py-2.5 bg-islamic-navy border border-islamic-gold/40 text-islamic-gold hover:text-white hover:border-white font-semibold rounded-xl transition-all text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line"></i> Rekod Pencapaian
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Analytics Indicators & Score Rings -->
+            <div id="progres-section" class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <!-- Card 1: Main Progress ring -->
+                <div class="bg-islamic-navy/60 border border-islamic-gold/30 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-md">
+                    <span class="text-xs font-bold text-slate-300 tracking-wider uppercase mb-3">Kemajuan Pembelajaran</span>
+                    <div class="relative w-28 h-28 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90">
+                            <circle cx="56" cy="56" r="45" stroke="#1e293b" stroke-width="8" fill="transparent" />
+                            <circle cx="56" cy="56" r="45" stroke="#d4af37" stroke-width="8" fill="transparent" stroke-dasharray="282.7" stroke-dashoffset="282.7" id="dash-progress-ring" class="transition-all duration-1000 ease-out" />
+                        </svg>
+                        <div class="absolute text-xl font-black text-white" id="dash-progress-text">0%</div>
+                    </div>
+                    <span class="text-[11px] text-slate-400 mt-3" id="dash-progress-detail">Selesaikan aktiviti untuk capai 100%!</span>
+                </div>
+
+                <!-- Card 2: Interactive Tasks Completed -->
+                <div class="bg-islamic-navy/60 border border-islamic-gold/30 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300 tracking-wider uppercase">Modul Dilawati</span>
+                        <span class="p-2 bg-islamic-gold/10 text-islamic-gold rounded-lg text-lg"><i class="fa-solid fa-folder-open"></i></span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-3xl font-black text-white" id="dash-modules-count">0/6</span>
+                        <p class="text-xs text-slate-400 mt-1">Selesaikan kembara modul pemikiran interaktif.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                        <div id="dash-modules-bar" class="bg-islamic-gold h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Quiz Score Tracker -->
+                <div class="bg-islamic-navy/60 border border-islamic-gold/30 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300 tracking-wider uppercase">Skor Kuiz Utama</span>
+                        <span class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg text-lg"><i class="fa-solid fa-award"></i></span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-3xl font-black text-white" id="dash-quiz-score">Belum Cuba</span>
+                        <p class="text-xs text-slate-400 mt-1" id="dash-quiz-feedback">Uji pemahaman anda di segmen kuiz.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                        <div id="dash-quiz-bar" class="bg-emerald-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- Card 4: KBAT Status -->
+                <div class="bg-islamic-navy/60 border border-islamic-gold/30 rounded-2xl p-6 flex flex-col justify-between shadow-md">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-300 tracking-wider uppercase">Gred Analisis KBAT</span>
+                        <span class="p-2 bg-blue-500/10 text-blue-400 rounded-lg text-lg"><i class="fa-solid fa-brain"></i></span>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-3xl font-black text-white" id="dash-kbat-score">N/A</span>
+                        <p class="text-xs text-slate-400 mt-1" id="dash-kbat-feedback">Asah pemikiran aras tinggi kritis.</p>
+                    </div>
+                    <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                        <div id="dash-kbat-bar" class="bg-blue-500 h-full w-0 transition-all duration-500"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Premium Visual Highlight: Islamic Artifacts Grid -->
+            <div class="border border-islamic-gold/20 rounded-2xl bg-islamic-navy/30 p-6 space-y-4">
+                <h3 class="font-serif text-lg font-bold text-islamic-gold flex items-center gap-2">
+                    <i class="fa-solid fa-ring"></i> Simbol Keagungan Tamadun
+                </h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-islamic-deep/80 border border-islamic-gold/20 rounded-xl p-4 text-center hover:border-islamic-gold/60 transition duration-300">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-compass text-islamic-gold animate-gold-pulse"></i></span>
+                        <h4 class="font-bold text-sm text-white">Astrolab & Kompas</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Mengukur kedudukan bintang dan pemacu pelayaran laut agung.</p>
+                    </div>
+                    <div class="bg-islamic-deep/80 border border-islamic-gold/20 rounded-xl p-4 text-center hover:border-islamic-gold/60 transition duration-300">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-scroll text-islamic-gold"></i></span>
+                        <h4 class="font-bold text-sm text-white">Gerakan Penterjemahan</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Usaha menterjemah karya Yunani, Sanskrit & Parsi ke Bahasa Arab.</p>
+                    </div>
+                    <div class="bg-islamic-deep/80 border border-islamic-gold/20 rounded-xl p-4 text-center hover:border-islamic-gold/60 transition duration-300">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-school text-islamic-gold"></i></span>
+                        <h4 class="font-bold text-sm text-white">Baitul Hikmah</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Institusi keilmuan unggul di Baghdad ciptaan era Abbasiyah.</p>
+                    </div>
+                    <div class="bg-islamic-deep/80 border border-islamic-gold/20 rounded-xl p-4 text-center hover:border-islamic-gold/60 transition duration-300">
+                        <span class="text-3xl block mb-2"><i class="fa-solid fa-mosque text-islamic-gold"></i></span>
+                        <h4 class="font-bold text-sm text-white">Seni Bina Arabes</h4>
+                        <p class="text-[10px] text-slate-400 mt-1">Keharmonian geometri geometri berjalin tulisan kaligrafi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 1: GARIS MASA (TIMELINE) ================= -->
+        <section id="view-garis-masa" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-islamic-gold text-sm font-bold tracking-widest uppercase">Pembangunan Sejarah</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Garis Masa Perkembangan Intelektual Islam</h2>
+                <p class="text-slate-300 text-sm">Klik pada setiap fasa sejarah di bawah untuk mengkaji kejayaan dan peranan utama yang dicorakkan oleh para khalifah, sarjana serta institusi cemerlang.</p>
+            </div>
+
+            <!-- Interaktif Timeline Row -->
+            <div class="relative max-w-4xl mx-auto py-10 px-4">
+                <!-- Vertical Line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 w-1 bg-islamic-gold/30 h-full top-0"></div>
+
+                <!-- Timeline Nodes -->
+                <div class="space-y-12">
+                    
+                    <!-- Node 1 (Left) -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative">
+                        <div class="w-full md:w-[45%] bg-islamic-navy/70 border border-islamic-gold/30 rounded-2xl p-5 hover:border-islamic-gold transition duration-300 shadow-md text-right md:text-right text-left">
+                            <span class="bg-islamic-gold/10 text-islamic-gold text-xs px-2.5 py-1 rounded-full font-bold">Abad ke-8 Masihi</span>
+                            <h4 class="text-base font-serif font-bold text-white mt-2">Pengasasan Era Abbasiyah & Asimilasi Budaya</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Pengasasan empayar membuka gerbang asimilasi kaum Arab dengan bukan Arab (Parsi, Turki, Byzantine). Penyeragaman Bahasa Arab menjadi standard ilmu global.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-islamic-deep border-4 border-islamic-gold flex items-center justify-center z-10 shadow-goldglow">
+                            <span class="text-[10px] text-islamic-gold font-bold">1</span>
+                        </div>
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                    </div>
+
+                    <!-- Node 2 (Right) -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative">
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-islamic-deep border-4 border-islamic-gold flex items-center justify-center z-10 shadow-goldglow">
+                            <span class="text-[10px] text-islamic-gold font-bold">2</span>
+                        </div>
+                        <div class="w-full md:w-[45%] bg-islamic-navy/70 border border-islamic-gold/30 rounded-2xl p-5 hover:border-islamic-gold transition duration-300 shadow-md">
+                            <span class="bg-islamic-gold/10 text-islamic-gold text-xs px-2.5 py-1 rounded-full font-bold">Zaman Khalifah Harun al-Rasyid</span>
+                            <h4 class="text-base font-serif font-bold text-white mt-2">Penubuhan Baitul Hikmah</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Khalifah Harun al-Rasyid meletakkan asas perpustakaan agung baitul hikmah di Baghdad untuk mengumpul, mengkatalog, dan memelihara manuskrip purba berharga dari serata dunia.</p>
+                        </div>
+                    </div>
+
+                    <!-- Node 3 (Left) -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative">
+                        <div class="w-full md:w-[45%] bg-islamic-navy/70 border border-islamic-gold/30 rounded-2xl p-5 hover:border-islamic-gold transition duration-300 shadow-md text-right">
+                            <span class="bg-islamic-gold/10 text-islamic-gold text-xs px-2.5 py-1 rounded-full font-bold">Era Khalifah al-Ma'mun</span>
+                            <h4 class="text-base font-serif font-bold text-white mt-2">Ledakan Gerakan Penterjemahan & Sains</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Pemerintah memberikan naungan gilang-gemilang. Penterjemah diberi ganjaran emas seberat kitab yang disiapkan. Buku-buku karya Galen, Aristotle dan Euclid dialih bahasa secara meluas.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-islamic-deep border-4 border-islamic-gold flex items-center justify-center z-10 shadow-goldglow">
+                            <span class="text-[10px] text-islamic-gold font-bold">3</span>
+                        </div>
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                    </div>
+
+                    <!-- Node 4 (Right) -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative">
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-islamic-deep border-4 border-islamic-gold flex items-center justify-center z-10 shadow-goldglow">
+                            <span class="text-[10px] text-islamic-gold font-bold">4</span>
+                        </div>
+                        <div class="w-full md:w-[45%] bg-islamic-navy/70 border border-islamic-gold/30 rounded-2xl p-5 hover:border-islamic-gold transition duration-300 shadow-md">
+                            <span class="bg-islamic-gold/10 text-islamic-gold text-xs px-2.5 py-1 rounded-full font-bold">Abad ke-10 Masihi hingga ke-11 Masihi</span>
+                            <h4 class="text-base font-serif font-bold text-white mt-2">Era Kegemilangan Andalusia (Cordoba)</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Pemerintah Andalus seperti Abdul Rahman al-Nasir membina sekolah, institusi, dan pusat pengajian agung yang mencetuskan asimilasi barat-timur, mengakhiri zaman gelap Eropah.</p>
+                        </div>
+                    </div>
+
+                    <!-- Node 5 (Left) -->
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full relative">
+                        <div class="w-full md:w-[45%] bg-islamic-navy/70 border border-islamic-gold/30 rounded-2xl p-5 hover:border-islamic-gold transition duration-300 shadow-md text-right">
+                            <span class="bg-islamic-gold/10 text-islamic-gold text-xs px-2.5 py-1 rounded-full font-bold">Abad ke-11 Masihi - 12 Masihi</span>
+                            <h4 class="text-base font-serif font-bold text-white mt-2">Perang Salib & Pintu Masuk Intelek</h4>
+                            <p class="text-xs text-slate-300 mt-2 leading-relaxed">Pertembungan fizikal Perang Salib mendedahkan masyarakat Kristian Eropah kepada kemajuan sains, teknologi, kaedah perubatan, serta kincir pertanian dunia Islam.</p>
+                        </div>
+                        <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 rounded-full bg-islamic-deep border-4 border-islamic-gold flex items-center justify-center z-10 shadow-goldglow">
+                            <span class="text-[10px] text-islamic-gold font-bold">5</span>
+                        </div>
+                        <div class="w-full md:w-[45%] hidden md:block"></div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: PETA INTERAKTIF PENYEBARAN ILMU ================= -->
+        <section id="view-peta" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-islamic-gold text-sm font-bold tracking-widest uppercase">Peta Penghijrahan Ilmu</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Penyebaran Intelektual Islam ke Eropah</h2>
+                <p class="text-slate-300 text-sm">Gunakan peta interaktif di bawah. Klik pada pusat-pusat keilmuan bersejarah (hotspot) untuk menganalisis bagaimana sains, astronomi dan falsafah disebarkan dari Baghdad ke benua Eropah.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                <!-- SVG-based Map Container -->
+                <div class="lg:col-span-2 bg-islamic-navy/60 border-2 border-islamic-gold/30 rounded-3xl p-6 relative shadow-gold">
+                    <h3 class="text-sm font-bold text-islamic-gold uppercase mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-earth-asia"></i> Visualisasi Geografi Tamadun
+                    </h3>
+                    
+                    <!-- Stylized Vector Map representation using custom grid/shapes -->
+                    <div class="relative w-full aspect-[16/10] bg-islamic-deep/90 border border-islamic-gold/15 rounded-2xl overflow-hidden flex items-center justify-center">
+                        
+                        <!-- Simulated Continental Outlines in SVG -->
+                        <svg viewBox="0 0 800 500" class="w-full h-full text-islamic-accent/30">
+                            <!-- Simple stylized path maps simulating Europe, Med, Middle East -->
+                            <!-- Europe -->
+                            <path d="M50 50 L250 50 L350 120 L400 80 L500 120 L400 200 L300 180 L200 250 L100 220 Z" fill="currentColor" opacity="0.4" />
+                            <!-- Spain/Andalus -->
+                            <path d="M100 220 L200 250 L180 320 L110 310 Z" fill="#1e3a8a" opacity="0.6" stroke="#d4af37" stroke-width="1.5" />
+                            <!-- North Africa -->
+                            <path d="M100 350 L400 350 L450 450 L150 450 Z" fill="currentColor" opacity="0.3" />
+                            <!-- Middle East -->
+                            <path d="M450 200 L650 200 L750 350 L550 400 L450 300 Z" fill="#0f172a" opacity="0.7" stroke="#38bdf8" stroke-dasharray="3" />
+                            
+                            <!-- Knowledge Flow lines (Baghdad -> Toledo/Sicily -> Europe) -->
+                            <path d="M620 280 Q400 230 150 280" fill="none" stroke="#d4af37" stroke-width="2.5" stroke-dasharray="6,4" class="animate-[pulse_1.5s_infinite]" />
+                            <path d="M620 280 Q450 150 350 180" fill="none" stroke="#d4af37" stroke-width="2" stroke-dasharray="6,4" />
+                        </svg>
+
+                        <!-- Hotspots absolute overlay markers -->
+                        <!-- 1. Baghdad (The Source) -->
+                        <button onclick="showMapDetail('baghdad')" class="absolute top-[56%] right-[22%] group flex items-center justify-center">
+                            <span class="absolute w-6 h-6 bg-cyan-400 rounded-full animate-ping opacity-75"></span>
+                            <span class="relative w-4 h-4 bg-cyan-500 rounded-full border-2 border-white"></span>
+                            <span class="absolute bottom-5 bg-islamic-deep border border-cyan-400 text-cyan-400 text-[10px] font-bold px-2 py-0.5 rounded shadow-md group-hover:scale-105 transition-all">BAGHDAD</span>
+                        </button>
+
+                        <!-- 2. Toledo, Andalusia -->
+                        <button onclick="showMapDetail('toledo')" class="absolute top-[60%] left-[18%] group flex items-center justify-center">
+                            <span class="absolute w-6 h-6 bg-islamic-gold rounded-full animate-ping opacity-75"></span>
+                            <span class="relative w-4 h-4 bg-islamic-gold rounded-full border-2 border-white"></span>
+                            <span class="absolute bottom-5 bg-islamic-deep border border-islamic-gold text-islamic-gold text-[10px] font-bold px-2 py-0.5 rounded shadow-md group-hover:scale-105 transition-all">TOLEDO (ANDALUS)</span>
+                        </button>
+
+                        <!-- 3. Sicily, Italy -->
+                        <button onclick="showMapDetail('sicily')" class="absolute top-[55%] left-[45%] group flex items-center justify-center">
+                            <span class="absolute w-6 h-6 bg-amber-500 rounded-full animate-ping opacity-75"></span>
+                            <span class="relative w-4 h-4 bg-amber-500 rounded-full border-2 border-white"></span>
+                            <span class="absolute bottom-5 bg-islamic-deep border border-amber-500 text-amber-500 text-[10px] font-bold px-2 py-0.5 rounded shadow-md group-hover:scale-105 transition-all">SICILY (ITALI)</span>
+                        </button>
+
+                        <!-- 4. Paris / Montpellier / Oxford -->
+                        <button onclick="showMapDetail('europe')" class="absolute top-[28%] left-[32%] group flex items-center justify-center">
+                            <span class="absolute w-6 h-6 bg-purple-500 rounded-full animate-ping opacity-45"></span>
+                            <span class="relative w-4 h-4 bg-purple-600 rounded-full border-2 border-white"></span>
+                            <span class="absolute bottom-5 bg-islamic-deep border border-purple-400 text-purple-400 text-[10px] font-bold px-2 py-0.5 rounded shadow-md group-hover:scale-105 transition-all">UNIVERSITI EROPAH</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Detail Panel -->
+                <div class="bg-islamic-navy/60 border-2 border-islamic-gold/30 rounded-3xl p-6 shadow-gold space-y-4 h-full flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 border-b border-islamic-gold/20 pb-3">
+                            <span class="text-2xl" id="map-detail-emoji">⛵</span>
+                            <h3 id="map-detail-title" class="font-serif text-lg font-bold text-white">Klik Mana-Mana Hotspot</h3>
+                        </div>
+                        <p id="map-detail-desc" class="text-slate-300 text-xs mt-3 leading-relaxed">
+                            Peta ini menggambarkan laluan fizikal pemindahan pencapaian intelek umat Islam kepada tamadun Barat semasa zaman kegelapan Eropah. Sila pilih titik lokasi pada peta untuk membaca huraian terperinci mengenainya.
+                        </p>
+                    </div>
+
+                    <!-- Informational mini banner within details -->
+                    <div class="bg-islamic-deep/90 border border-islamic-gold/20 p-4 rounded-xl space-y-2 mt-4">
+                        <span class="text-[10px] font-bold text-islamic-gold block tracking-wider uppercase">Fokus STPM:</span>
+                        <p id="map-detail-syllabus" class="text-[11px] text-slate-400 leading-normal">
+                            Analisis faktor asimilasi geografi, peranan kota Toledo, peranan penterjemah seperti Gerard of Cremona, serta kesannya dalam merangsang Zaman Renaisans.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: KAD IMBAS (FLASHCARDS) ================= -->
+        <section id="view-kad-imbas" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-islamic-gold text-sm font-bold tracking-widest uppercase">Pembelajaran Aktif</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Kad Imbas Istilah & Konsep Penting</h2>
+                <p class="text-slate-300 text-sm">Metodologi 'Active Recall' untuk mengukuhkan takrifan istilah sejarah intelektual Islam. Klik pada kad untuk memusingkannya dan menyemak huraian.</p>
+            </div>
+
+            <!-- Card Flip Area -->
+            <div class="max-w-xl mx-auto">
+                <div class="perspective-1000 w-full h-[320px] cursor-pointer" onclick="flipTermCard()">
+                    <div id="term-card-inner" class="transform-style-3d transition-transform duration-500 w-full h-full relative">
+                        
+                        <!-- Front (Term Question) -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-islamic-navy to-islamic-deep border-2 border-islamic-gold rounded-3xl p-8 flex flex-col justify-between shadow-gold backface-hidden">
+                            <div class="flex justify-between items-center text-xs text-islamic-gold font-bold tracking-widest">
+                                <span id="term-index-label">KAD ISTILAH 1 DARI 6</span>
+                                <span class="bg-islamic-gold/10 px-2.5 py-1 rounded border border-islamic-gold/20">ISTILAH SEJARAH</span>
+                            </div>
+                            
+                            <div class="my-auto text-center space-y-3">
+                                <span class="text-4xl text-islamic-gold block" id="term-icon"><i class="fa-solid fa-scroll"></i></span>
+                                <h3 id="term-title-front" class="text-2xl font-serif font-black tracking-wide text-white">Baitul Hikmah</h3>
+                                <p class="text-xs text-slate-400">Apakah definisi, fungsi utama dan peranan institusi ini?</p>
+                            </div>
+                            
+                            <div class="text-center text-xs text-islamic-gold animate-pulse font-medium">
+                                👆 Ketuk kad untuk melihat maksud
+                            </div>
+                        </div>
+
+                        <!-- Back (Term Answer) -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-islamic-deep to-islamic-navy border-2 border-emerald-500 rounded-3xl p-6 flex flex-col justify-between shadow-gold backface-hidden rotate-y-180 overflow-y-auto">
+                            <div class="flex justify-between items-center text-xs text-emerald-400 font-semibold">
+                                <span>MAKSUD & HURAIAN LENGKAP</span>
+                                <span class="bg-emerald-500/10 text-emerald-300 px-2.5 py-1 rounded">RUMUSAN FAKTA</span>
+                            </div>
+                            
+                            <div class="my-auto py-2">
+                                <p id="term-desc-back" class="text-sm text-slate-100 leading-relaxed text-left">
+                                    Institusi keilmuan agung yang diasaskan di Baghdad oleh Khalifah Harun al-Rasyid dan diperkasakan oleh Khalifah al-Ma'mun. Berperanan sebagai perpustakaan terbesar, pusat penyelidikan sains, akademi astronomi, serta hub penterjemahan manuskrip purba ke dalam Bahasa Arab.
+                                </p>
+                            </div>
+                            
+                            <div class="text-center text-xs text-emerald-400 font-medium border-t border-slate-800 pt-2">
+                                🔄 Ketuk semula untuk membalikkan kad
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Navigation buttons -->
+                <div class="flex justify-between items-center mt-6">
+                    <button onclick="prevTermCard()" class="px-4 py-2 rounded-xl border border-islamic-gold/30 bg-islamic-navy hover:bg-slate-800 text-islamic-gold text-xs font-bold transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-chevron-left"></i> Istilah Sebelum
+                    </button>
+                    <span id="term-counter" class="text-xs font-bold text-slate-300">
+                        1 / 6
+                    </span>
+                    <button onclick="nextTermCard()" class="px-4 py-2 rounded-xl border border-islamic-gold/30 bg-islamic-navy hover:bg-slate-800 text-islamic-gold text-xs font-bold transition-all flex items-center gap-2">
+                        Istilah Seterusnya <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 4: PADANAN TOKOH DAN SUMBANGAN ================= -->
+        <section id="view-padanan" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-islamic-gold text-sm font-bold tracking-widest uppercase">Aktiviti Padanan</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Padanan Tokoh & Sumbangan Keilmuan</h2>
+                <p class="text-slate-300 text-sm">Kenali tokoh-tokoh genius sains dan falsafah Islam. Padankan nama tokoh di sebelah kiri dengan sumbangan bersejarahnya di sebelah kanan dengan mengetuk kedua-duanya.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-islamic-navy/40 border border-islamic-gold/30 rounded-3xl p-6 md:p-8 shadow-gold space-y-6">
+                <!-- Instruction bar -->
+                <div class="flex justify-between items-center text-xs text-slate-300">
+                    <span>STATUS: <strong id="matching-status" class="text-islamic-gold">Sila pilih tokoh pertama</strong></span>
+                    <button onclick="resetMatchingGame()" class="text-islamic-gold hover:text-white transition"><i class="fa-solid fa-arrow-rotate-left"></i> Set Semula</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative">
+                    <!-- Column Left: Tokoh -->
+                    <div class="space-y-3" id="matching-left-col">
+                        <!-- Dynamic content loaded via JS -->
+                    </div>
+
+                    <!-- Column Right: Sumbangan -->
+                    <div class="space-y-3" id="matching-right-col">
+                        <!-- Dynamic content loaded via JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 5: KATEGORISASI (SERET & LEPAS) ================= -->
+        <section id="view-seret-lepas" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-islamic-gold text-sm font-bold tracking-widest uppercase">Klasifikasi Sejarah</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Kategorisasi Lokasi Intelektual</h2>
+                <p class="text-slate-300 text-sm">Klasifikasikan peristiwa keilmuan, tokoh atau sumbangan di bawah mengikut hub geografi utamanya: <strong>Baghdad (Abbasiyah)</strong> atau <strong>Cordoba (Andalus)</strong>.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-6">
+                
+                <!-- Draggable / Tappable Source Pile -->
+                <div class="bg-islamic-navy/60 border border-islamic-gold/20 p-6 rounded-2xl text-center space-y-4">
+                    <span class="text-xs text-slate-400 block uppercase font-bold tracking-wider">Item Untuk Dikategorikan (Sila seret ke zon sasaran ATAU ketik item kemudian ketik zon):</span>
+                    <div id="drag-items-container" class="flex flex-wrap gap-3 justify-center min-h-[60px]">
+                        <!-- Dynamic Items generated via JS -->
+                    </div>
+                </div>
+
+                <!-- Drop Targets Rows -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Drop Zone 1: Baghdad -->
+                    <div id="drop-zone-baghdad" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'baghdad')" onclick="handleZoneTap('baghdad')" class="border-2 border-dashed border-cyan-500/40 bg-cyan-950/20 hover:bg-cyan-950/40 transition p-6 rounded-2xl min-h-[220px] flex flex-col justify-between relative group cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-cyan-500/20 pb-3 mb-4">
+                                <h4 class="font-serif font-bold text-cyan-400 text-lg">Hub Timur: Baghdad (Abbasiyah)</h4>
+                                <span class="text-xl"><i class="fa-solid fa-mosque text-cyan-400"></i></span>
+                            </div>
+                            <div id="drop-content-baghdad" class="flex flex-wrap gap-2">
+                                <!-- Categorized items end up here -->
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-cyan-500/60 mt-4 text-center group-hover:text-cyan-400 transition">Klik atau seret item ke sini</p>
+                    </div>
+
+                    <!-- Drop Zone 2: Cordoba -->
+                    <div id="drop-zone-cordoba" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'cordoba')" onclick="handleZoneTap('cordoba')" class="border-2 border-dashed border-islamic-gold/40 bg-amber-950/10 hover:bg-amber-950/20 transition p-6 rounded-2xl min-h-[220px] flex flex-col justify-between relative group cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-islamic-gold/20 pb-3 mb-4">
+                                <h4 class="font-serif font-bold text-islamic-gold text-lg">Hub Barat: Cordoba (Andalus)</h4>
+                                <span class="text-xl"><i class="fa-solid fa-gavel text-islamic-gold"></i></span>
+                            </div>
+                            <div id="drop-content-cordoba" class="flex flex-wrap gap-2">
+                                <!-- Categorized items end up here -->
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-islamic-gold/60 mt-4 text-center group-hover:text-islamic-gold transition">Klik atau seret item ke sini</p>
+                    </div>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="flex justify-between items-center bg-islamic-deep/80 border border-islamic-gold/20 p-4 rounded-xl">
+                    <span class="text-xs text-slate-300" id="sorting-feedback">Belum ada penyelesaian disahkan.</span>
+                    <button onclick="resetSortingGame()" class="px-4 py-1.5 bg-islamic-navy border border-islamic-gold/30 hover:text-white text-xs font-bold rounded-lg text-islamic-gold transition-all">
+                        <i class="fa-solid fa-rotate-left"></i> Set Semula
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 6: KUIZ ANEKA PILIHAN (MCQ) ================= -->
+        <section id="view-kuiz" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-islamic-gold text-sm font-bold tracking-widest uppercase">Ujian Standard STPM</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Kuiz Latihan Kendiri Peringkat Tinggi</h2>
+                <p class="text-slate-300 text-sm">Uji kejituan hafalan fakta dan kefahaman analisis anda dengan 10 soalan aneka pilihan yang mencabar berdasarkan skema sukatan pelajaran.</p>
+            </div>
+
+            <!-- Quiz Play Board -->
+            <div id="quiz-board" class="max-w-2xl mx-auto bg-islamic-navy/60 border border-islamic-gold/40 rounded-3xl p-6 md:p-8 shadow-gold space-y-6">
+                <!-- Header Stats -->
+                <div class="flex justify-between items-center text-xs">
+                    <span id="quiz-step-label" class="text-islamic-gold font-bold">SOALAN 1 DARI 10</span>
+                    <span id="quiz-score-realtime" class="text-emerald-400 font-semibold">Skor: 0</span>
+                </div>
+
+                <!-- Progress line -->
+                <div class="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                    <div id="quiz-progress-line" class="bg-gradient-to-r from-islamic-gold to-yellow-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+
+                <!-- Question Area -->
+                <div class="space-y-2">
+                    <span id="quiz-hint-btn" class="inline-block bg-islamic-gold/10 text-islamic-gold text-[10px] px-2.5 py-1 rounded-full border border-islamic-gold/20 font-bold uppercase tracking-wider"><i class="fa-solid fa-lightbulb"></i> Petunjuk Tersedia</span>
+                    <h3 id="quiz-question-text" class="text-base font-bold text-white leading-relaxed">
+                        Manakah antara berikut merupakan faktor penting yang memulakan perkembangan sains pada zaman dinasti Abbasiyah?
+                    </h3>
+                </div>
+
+                <!-- Options grid -->
+                <div id="quiz-options-grid" class="space-y-3">
+                    <!-- Dynamically generated via JS -->
+                </div>
+
+                <!-- Automatic Feedback Box -->
+                <div id="quiz-rationale-box" class="hidden bg-islamic-deep border border-islamic-gold/30 rounded-2xl p-4 space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span id="rationale-grade-badge" class="text-[10px] font-bold px-2 py-0.5 rounded uppercase">Betul</span>
+                        <h4 class="text-xs font-bold text-white">Analisis Sejarah:</h4>
+                    </div>
+                    <p id="quiz-rationale-text" class="text-xs text-slate-300 leading-relaxed">
+                        Fakta ulasan jawapan.
+                    </p>
+                </div>
+
+                <!-- Hint Drawer -->
+                <div id="quiz-hint-drawer" class="hidden bg-yellow-500/5 border border-yellow-500/20 p-4 rounded-xl text-xs text-yellow-300 leading-normal">
+                    <strong>Panduan Memilih:</strong> <span id="quiz-hint-text">Fikirkan tentang asimilasi tamadun lain.</span>
+                </div>
+
+                <!-- Navigation Drawer -->
+                <div class="flex justify-between items-center border-t border-slate-800 pt-4">
+                    <button onclick="toggleQuizHint()" class="text-xs text-islamic-gold hover:text-white transition font-medium flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Tunjukkan Pembayang</span>
+                    </button>
+                    <button id="quiz-btn-action" disabled onclick="handleQuizNext()" class="px-5 py-2 rounded-xl bg-islamic-gold hover:bg-islamic-goldlight disabled:opacity-30 disabled:cursor-not-allowed text-islamic-deep font-bold text-xs transition-all">
+                        Soalan Seterusnya <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Score Results Drawer -->
+            <div id="quiz-results-card" class="hidden max-w-lg mx-auto bg-islamic-navy border-2 border-islamic-gold rounded-3xl p-8 text-center space-y-6 shadow-gold">
+                <span class="text-5xl block animate-gold-pulse">🏆</span>
+                <h3 class="font-serif text-2xl font-bold text-islamic-gold">Penilaian Teoretikal Selesai</h3>
+                <p class="text-slate-300 text-sm">Tahniah! Anda telah melengkapkan kuiz interaktif. Prestasi anda telah disimpan secara automatik dalam dashboard utama.</p>
+                
+                <div class="bg-islamic-deep border border-islamic-gold/20 rounded-2xl p-6 py-8">
+                    <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Skor Muktamad</span>
+                    <div class="text-5xl font-black text-white my-2" id="quiz-results-score">8 / 10</div>
+                    <p class="text-xs text-islamic-gold font-medium" id="quiz-results-feedback">Syabas! Penguasaan anda berada dalam kelas tersendiri.</p>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                    <button onclick="resetQuizGame()" class="w-full py-3 bg-islamic-gold hover:bg-islamic-goldlight text-islamic-deep font-bold rounded-xl transition-all shadow-md">
+                        Cuba Sekali Lagi
+                    </button>
+                    <button onclick="switchTab('dashboard')" class="w-full py-3 bg-slate-800 hover:bg-slate-700 text-white font-semibold rounded-xl transition-all">
+                        Kembali Ke Utama
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 7: CABARAN KBAT (HIGHER ORDER THINKING) ================= -->
+        <section id="view-kbat" class="tab-view hidden space-y-8">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="text-islamic-gold text-sm font-bold tracking-widest uppercase">Analisis Kritikal</span>
+                <h2 class="text-3xl font-serif font-bold text-white">Cabaran Analisis Pemikiran KBAT</h2>
+                <p class="text-slate-300 text-sm">Huraikan jawapan anda secara kritis mengikut standard pemarkahan esei sejarah STPM. Enjin pemarkahan kami akan menilai kehadiran kata kunci sejarah penting secara masa nyata.</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto bg-islamic-navy/60 border border-islamic-gold/40 rounded-3xl p-6 md:p-8 shadow-gold space-y-6">
+                <!-- KBAT Question Header -->
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 bg-red-500/10 border border-red-500/30 text-red-400 text-[10px] font-bold rounded-full uppercase"><i class="fa-solid fa-fire"></i> Fokus Soalan Aras Tinggi [4 Markah]</span>
+                    <h3 class="text-lg font-serif font-bold text-white leading-relaxed">
+                        "Gerakan penterjemahan manuskrip asing pada zaman Khulafa Bani Abbas bukan sekadar pemindahan bahasa, tetapi satu sintesis intelek yang menyelamatkan ketamadunan dunia."
+                    </h3>
+                    <p class="text-xs text-slate-300">Bincangkan peranan institusi Baitul Hikmah dalam merealisasikan asimilasi dan pemindahan ilmu sains tersebut ke dunia Barat.</p>
+                </div>
+
+                <!-- Input Area -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-slate-300 uppercase">Tuliskan jawapan esei anda di bawah (Sila huraikan faktor, nama tokoh, dan impak):</label>
+                    <textarea id="kbat-input-text" rows="6" placeholder="Contoh: Baitul Hikmah berperanan sebagai pusat penyelidikan dan perpustakaan utama..." class="w-full bg-islamic-deep border border-slate-700 focus:border-islamic-gold rounded-xl p-4 text-xs text-white placeholder:text-slate-600 focus:outline-none transition"></textarea>
+                    <div class="flex justify-between text-[10px] text-slate-400">
+                        <span>Minima 40 patah perkataan untuk analisa menyeluruh.</span>
+                        <span id="kbat-char-counter">0 perkataan</span>
+                    </div>
+                </div>
+
+                <!-- Live Keyword Guidance -->
+                <div class="bg-islamic-deep p-4 rounded-xl space-y-2 border border-islamic-gold/10">
+                    <span class="text-[10px] font-bold text-islamic-gold block uppercase tracking-wider">Senarai Pengesan Kata Kunci Sejarah (Gunakan istilah ini untuk markah tinggi):</span>
+                    <div class="flex flex-wrap gap-2">
+                        <span id="kw-hikmah" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent">Baitul Hikmah</span>
+                        <span id="kw-penterjemahan" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent">Penterjemahan</span>
+                        <span id="kw-asimilasi" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent">Asimilasi</span>
+                        <span id="kw-sina" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent">Ibnu Sina</span>
+                        <span id="kw-barat" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent">Eropah / Barat</span>
+                        <span id="kw-renaissance" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent">Renaissance</span>
+                    </div>
+                </div>
+
+                <!-- Feedback Display Box (Hidden by default) -->
+                <div id="kbat-feedback-card" class="hidden bg-emerald-950/20 border border-emerald-500/30 p-5 rounded-2xl space-y-3">
+                    <div class="flex justify-between items-center border-b border-emerald-500/20 pb-2">
+                        <h4 class="font-bold text-sm text-emerald-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-check"></i> Maklum Balas Enjin Pemarkahan
+                        </h4>
+                        <span id="kbat-grade-badge" class="px-2.5 py-1 bg-emerald-500 text-islamic-deep font-black text-xs rounded-lg">4/4 MARKAH</span>
+                    </div>
+                    <p id="kbat-feedback-message" class="text-xs text-slate-300 leading-relaxed">
+                        Ulasan kritikal.
+                    </p>
+                </div>
+
+                <!-- Submit and Clear buttons -->
+                <div class="flex gap-3 justify-end">
+                    <button onclick="clearKbat()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs rounded-xl transition">Set Semula</button>
+                    <button onclick="evaluateKbat()" class="px-6 py-2 bg-islamic-gold hover:bg-islamic-goldlight text-islamic-deep font-bold text-xs rounded-xl transition shadow-md">Analisis Jawapan Saya</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t-2 border-islamic-gold/40 bg-islamic-deep py-8 mt-12 text-center text-xs text-slate-400 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 space-y-4">
+            <div class="flex justify-center gap-6 text-lg text-islamic-gold/80 mb-2">
+                <i class="fa-solid fa-mosque"></i>
+                <i class="fa-solid fa-book"></i>
+                <i class="fa-solid fa-compass"></i>
+                <i class="fa-solid fa-scroll"></i>
+            </div>
+            <p>© 2026 Gerbang Khazanah Intelektual Islam (Tingkatan 6) • Platform Pembelajaran Digital Premium.</p>
+            <p class="text-[10px] text-slate-500">Kandungan diselaraskan mengikut standard kualiti Majlis Peperiksaan Malaysia (MPM) bagi sukatan STPM Sejarah Islam Bahagian A.</p>
+        </div>
+    </footer>
+
+    <!-- ================= JAVASCRIPT APP STATE & DATA ================= -->
+    <script>
+        // --- 1. CORE DATA MODULE ---
+        
+        // Terminology definitions for Flashcards
+        const termsData = [
+            {
+                index: 1,
+                title: "Baitul Hikmah",
+                icon: "fa-mosque",
+                desc: "Sebuah institusi penterjemahan, perpustakaan diraja, dan pusat penyelidikan yang diasaskan di Baghdad pada zaman Harun al-Rasyid dan mencapai kemuncak kemegahan di bawah Khalifah al-Ma'mun. Menjadi nadi kebangkitan intelektual global."
+            },
+            {
+                index: 2,
+                title: "Asimilasi Budaya",
+                icon: "fa-people-group",
+                desc: "Penyatuan dan interaksi harmoni antara bangsa Arab dengan bangsa bukan Arab (Mawali seperti Parsi, Turki, Qibti, dan Yunani) di dalam empayar Islam. Melahirkan persekitaran kosmopolitan yang merangsang kepelbagaian ilmu."
+            },
+            {
+                index: 3,
+                title: "Mantik (Logik)",
+                icon: "fa-brain",
+                desc: "Kaedah berfikir rasional secara bersistem dan berstruktur yang diadaptasi daripada tradisi falsafah Yunani (terutamanya Aristotle). Sangat penting dalam membantu mengharmonikan hujah akal dengan dalil agama."
+            },
+            {
+                index: 4,
+                title: "Averroisme",
+                icon: "fa-graduation-cap",
+                desc: "Aliran falsafah Barat di Eropah yang diasaskan berasaskan pemikiran Ibnu Rushd. Aliran ini menekankan kebebasan berfikir secara rasional, logik, serta cubaan memisahkan dogma teologi gereja tegar daripada sains tulen."
+            },
+            {
+                index: 5,
+                title: "Al-Qanun fi al-Tibb",
+                icon: "fa-book-medical",
+                desc: "Karya perubatan teragung Ibnu Sina (dikenali sebagai 'The Canon of Medicine'). Menjadi ensiklopedia rujukan utama doktor perubatan serta buku teks rasmi fakulti perubatan di universiti Eropah selama ratusan tahun."
+            },
+            {
+                index: 6,
+                title: "Halaqah",
+                icon: "fa-circle-dot",
+                desc: "Sistem halaqah merupakan kaedah pengajian tradisional di mana pelajar duduk mengelilingi syeikh/ilmuwan di dalam masjid. Membantu menyebarkan ilmu naqli (al-Quran dan Hadis) secara sistematik."
+            }
+        ];
+
+        // Geography Hotspot details for Interactive Map
+        const mapData = {
+            baghdad: {
+                title: "Baghdad: Jantung Empayar Abbasiyah",
+                emoji: "🕌",
+                desc: "Pusat pemerintahan Khulafa Bani Abbas bermula abad ke-8. Ia merupakan hub sains dunia melalui Baitul Hikmah. Di sinilah sains purba diselamatkan, disintesis, dan ditulis semula dalam Bahasa Arab oleh ribuan sarjana berbilang kaum.",
+                syllabus: "Fokus STPM: Peranan khalifah, pembinaan Baitul Hikmah, penubuhan kolej bertaraf tinggi (Al-Mustansiriyah) dan pengumpulan manuskrip."
+            },
+            toledo: {
+                title: "Toledo: Jambatan Andalusia ke Eropah",
+                emoji: "⛵",
+                desc: "Selepas kejatuhan kota Toledo ke tangan Kristian (1085 M), arkib perpustakaan Islam yang kaya tidak dimusnahkan. Sebaliknya, ia dijadikan pusat penterjemahan agung di bawah bimbingan Uskup Raymond, menarik kedatangan sarjana Barat.",
+                syllabus: "Fokus STPM: Kegiatan penterjemahan dari Bahasa Arab ke Latin, peranan penterjemah seperti Gerard of Cremona yang menterjemahkan astrolab dan karya sains."
+            },
+            sicily: {
+                title: "Sicily: Pertemuan Budaya Mediterranean",
+                emoji: "👑",
+                desc: "Pulau Sicily di bawah naungan raja-raja Norman (seperti Raja Roger II) mengekalkan tradisi keilmuan Muslim Arabes. Di sini, pakar geografi Al-Idrisi mencipta peta dunia yang sangat terperinci dan glob perak untuk istana barat.",
+                syllabus: "Fokus STPM: Hubungan diplomatik, perdagangan marin, asimilasi kepakaran pertanian Islam, dan pengaliran teknologi kartografi meluas."
+            },
+            europe: {
+                title: "Kebangkitan Universiti Eropah awal",
+                emoji: "🎓",
+                desc: "Institusi pendidikan awal di Barat seperti Universiti Montpellier, Louvain, Oxford, dan Paris menyusun kurikulum sains mereka berasaskan buku terjemahan Arab. Karya Ibnu Sina (perubatan) dan Ibnu Rushd (falsafah) menjadi silibus mutlak.",
+                syllabus: "Fokus STPM: Kesan penyebaran sains Islam membebaskan Barat daripada Zaman Gelap dan membuka gerbang pencerahan minda (Zaman Renaissance)."
+            }
+        };
+
+        // Scholars and Contributions for Matching game
+        const scholarsData = [
+            { id: "rushd", name: "Ibnu Rushd", text: "Komentator agung karya falsafah Aristotle; idea Averroisme membebaskan minda barat dari dogma." },
+            { id: "sina", name: "Ibnu Sina", text: "Menulis kitab perubatan legenda Al-Qanun fi al-Tibb yang menjadi rujukan rasmi di fakulti Eropah." },
+            { id: "ghazali", name: "Imam al-Ghazali", text: "Menulis karya kritis falsafah Tahafut al-Filasifah & penyuburan tasawuf menerusi Ihya Ulumuddin." },
+            { id: "cremona", name: "Gerard of Cremona", text: "Ilmuwan Eropah yang menterjemah puluhan manuskrip Arab (astrolab & perubatan) ke Bahasa Latin di Toledo." },
+            { id: "mamun", name: "Khalifah al-Ma'mun", text: "Pemerintah Abbasiyah yang memberi ganjaran emas seberat kitab yang disiapkan untuk penulis & penterjemah." }
+        ];
+
+        // Classification items for Drag and Drop Sorting categorizer
+        const sortingItemsData = [
+            { id: "sort1", text: "Universiti Al-Mustansiriyah", category: "baghdad" },
+            { id: "sort2", text: "Falsafah Averroisme", category: "cordoba" },
+            { id: "sort3", text: "Pusat Penterjemahan Toledo", category: "cordoba" },
+            { id: "sort4", text: "Akademi Baitul Hikmah", category: "baghdad" },
+            { id: "sort5", text: "Asas Halaqah Masjid Baghdad", category: "baghdad" },
+            { id: "sort6", text: "Gerard of Cremona", category: "cordoba" }
+        ];
+
+        // Standard 10 MCQ Questions (Form 6 STPM syllabus compliant)
+        const quizQuestionsData = [
+            {
+                question: "Manakah faktor utama penyatuan ilmu pengetahuan purba dengan tradisi Islam pada zaman Bani Abbas?",
+                options: [
+                    { text: "Sistem halaqah masjid yang ditutup sepenuhnya daripada pengaruh asing.", isCorrect: false, rationale: "Halaqah penting tetapi ia lebih menumpukan ilmu naqli keagamaan daripada falsafah aqli." },
+                    { text: "Asimilasi harmoni antara bangsa Arab dengan kaum bukan Arab (Parsi, Turki, Byzantine).", isCorrect: true, rationale: "Betul! Hubungan kosmopolitan ini menyatukan pelbagai bakat, bahasa, dan kebudayaan di bawah naungan Islam." },
+                    { text: "Penubuhan kota pelabuhan baharu di luar kekuasaan khilafah.", isCorrect: false, rationale: "Salah. Pentadbiran berpusat di kota besar seperti Baghdadlah yang menyokong infrastruktur keilmuan." },
+                    { text: "Penghapusan bahasa standard kebangsaan di dalam pentadbiran.", isCorrect: false, rationale: "Salah. Bahasa Arab sebenarnya diperkukuhkan sebagai bahasa rasmi ilmu dan penyatu sains." }
+                ],
+                hint: "Fikirkan asimilasi integrasi budaya masyarakat majmuk."
+            },
+            {
+                question: "Apakah sumbangan ketara penterjemah Yahya bin Batriq dalam kegiatan Baitul Hikmah?",
+                options: [
+                    { text: "Menjadi gabenor ketenteraan di wilayah Byzantine.", isCorrect: false, rationale: "Beliau merupakan sarjana penterjemah, bukan komander tentera." },
+                    { text: "Menterjemahkan karya perubatan klasik Galen dan Hippocrates ke Bahasa Arab.", isCorrect: true, rationale: "Betul! Terjemahan beliau membuka mata pakar perubatan Muslim untuk membina kajian klinikal baharu." },
+                    { text: "Menolak penggunaan logik logik dalam teologi keagamaan.", isCorrect: false, rationale: "Salah. Kajian perubatan beliau amat berstruktur dan saintifik." },
+                    { text: "Membina balai cerap angkasa pertama di Cordoba.", isCorrect: false, rationale: "Salah. Sumbangan utama beliau tertumpu pada bidang penterjemahan kesihatan di Baghdad." }
+                ],
+                hint: "Beliau menterjemah karya tokoh kesihatan Yunani terkenal."
+            },
+            {
+                question: "Aliran falsafah Averroisme di Barat dipengaruhi secara langsung oleh idea...",
+                options: [
+                    { text: "Ulasan kritikal sains Ibnu Nafis tentang peredaran darah.", isCorrect: false, rationale: "Sumbangan ini dalam sains perubatan, bukan falsafah agung." },
+                    { text: "Falsafah rasional dan ulasan logik Aristotle oleh Ibnu Rushd.", isCorrect: true, rationale: "Betul! Gelaran Ibnu Rushd sebagai komentator agung Aristotle amat dijunjung tinggi di Barat." },
+                    { text: "Penulisan biografi khalifah oleh Umar Khayyam.", isCorrect: false, rationale: "Salah. Umar Khayyam terkenal dengan algebra dan puisi Rubaiyat." },
+                    { text: "Konsep ketuhanan mistik tulen oleh golongan tasawuf.", isCorrect: false, rationale: "Salah. Averroisme tertumpu pada kebebasan hujah akal dan rasionalisme sains saintifik." }
+                ],
+                hint: "Averroes merupakan nama Latin bagi tokoh falsafah Andalusia terkenal."
+            },
+            {
+                question: "Bagaimanakah Perang Salib bertindak sebagai salah satu saluran penyebaran sains Islam?",
+                options: [
+                    { text: "Umat Islam mempelajari sistem pertanian hidroponik dari tentera Salib.", isCorrect: false, rationale: "Salah. Teknologi pertanian Islam jauh lebih maju daripada Eropah pada waktu itu." },
+                    { text: "Mendedahkan masyarakat Barat kepada kemajuan sains, perubatan, dan teknologi pertanian Islam.", isCorrect: true, rationale: "Betul! Pertembungan perang mendedahkan Barat kepada kecanggihan sains perubatan dan kincir air Islam." },
+                    { text: "Menyekat aktiviti penterjemahan manuskrip di Sepanyol.", isCorrect: false, rationale: "Salah. Ia sebaliknya mempercepatkan keperluan mengkaji keunggulan sains Muslim." },
+                    { text: "Memaksa semua sarjana Kristian berpindah ke Baghdad secara mutlak.", isCorrect: false, rationale: "Salah. Pemindahan ilmu berlaku di zon-zon perbatasan seperti Syria, Sicily dan Andalus." }
+                ],
+                hint: "Eropah pada era Perang Salib berada dalam Zaman Gelap dan terpegun melihat kemajuan sains Muslim."
+            },
+            {
+                question: "Apakah kesan besar kemasukan teknologi pertanian dari Andalus ke Itali dan Sepanyol?",
+                options: [
+                    { text: "Menamatkan perdagangan bahan makanan di seluruh Laut Tengah.", isCorrect: false, rationale: "Salah. Ia sebaliknya merancakkan perdagangan maritim makanan." },
+                    { text: "Peningkatan hasil bumi melalui pengenalan sistem irigasi (pengairan), kincir angin dan kincir air.", isCorrect: true, rationale: "Betul! Kaedah pengairan canggih mengoptimumkan kesuburan tanah gersang di Eropah." },
+                    { text: "Penggunaan jentera berkuasa wap secara besar-besaran.", isCorrect: false, rationale: "Salah. Jentera wap hanya tercipta ratusan tahun kemudian semasa Revolusi Industri." },
+                    { text: "Eropah bertukar menjadi negara padang pasir sepenuhnya.", isCorrect: false, rationale: "Salah. Kesuburan tanah sebaliknya meningkat secara drastik." }
+                ],
+                hint: "Fikirkan alat tradisional untuk mengalirkan air ke tanaman dari sungai."
+            },
+            {
+                question: "Kitab Al-Qanun fi al-Tibb karya Ibnu Sina digunakan secara meluas di universiti Eropah seperti...",
+                options: [
+                    { text: "Universiti Baghdad dan Al-Mustansiriyah.", isCorrect: false, rationale: "Ini universiti dunia Islam, soalan meminta fokus universiti Eropah Barat." },
+                    { text: "Universiti Montpellier (Perancis) dan Universiti Louvain (Belgium).", isCorrect: true, rationale: "Betul! Dua universiti barat ini menggunakan kitab ini sebagai asas pendidikan kedoktoran sehingga abad ke-17." },
+                    { text: "Institusi teologi gereja Vatican secara eksklusif.", isCorrect: false, rationale: "Salah. Ia diguna di sekolah tinggi perubatan awam." },
+                    { text: "Pusat astronomi diraja di Rom.", isCorrect: false, rationale: "Salah. Buku tersebut adalah manual perubatan klinikal saintifik." }
+                ],
+                hint: "Nama universiti ini terletak di Perancis dan Belgium."
+            },
+            {
+                question: "Sumbangan tokoh Gerard of Cremona di Toledo, Sepanyol, terbukti melalui...",
+                options: [
+                    { text: "Membina tembok sempadan ketenteraan baharu.", isCorrect: false, rationale: "Beliau adalah seorang penterjemah ilmiah, bukan jurutera kubu tentera." },
+                    { text: "Menterjemahkan puluhan kitab sains Arab termasuk peranti astrolab ke Bahasa Latin.", isCorrect: true, rationale: "Betul! Usaha keras beliau membantu membawa teknologi instrumen navigasi Islam ke Eropah." },
+                    { text: "Menulis kitab kritikan radikal terhadap kaedah astronomi Islam.", isCorrect: false, rationale: "Salah. Beliau menterjemah dan menghargai kepakaran sains Islam tersebut." },
+                    { text: "Mengharamkan kemasukan buku falsafah Muslim ke perpustakaan.", isCorrect: false, rationale: "Salah. Beliau sebaliknya menyebarkan karya-karya tersebut ke seluruh Eropah." }
+                ],
+                hint: "Beliau dikenali sebagai penterjemah paling prolifik di Toledo."
+            },
+            {
+                question: "Bagaimanakah Khalifah al-Ma'mun memperkasakan peranan Baitul Hikmah?",
+                options: [
+                    { text: "Menyediakan dana ganjaran emas seberat kitab yang diterjemahkan untuk sarjana.", isCorrect: true, rationale: "Betul! Ganjaran yang sangat bernilai ini melonjakkan motivasi pengkarya dan penterjemah sains global." },
+                    { text: "Menutup perpustakaan daripada diakses oleh penuntut bukan Islam.", isCorrect: false, rationale: "Salah. Baitul Hikmah terbuka kepada sesiapa sahaja termasuk penganut Kristian dan Yahudi." },
+                    { text: "Membakar karya penulisan bertentangan pemikiran peribadi.", isCorrect: false, rationale: "Salah. Zaman al-Ma'mun terkenal dengan kebebasan intelektual sains aqli." },
+                    { text: "Menggantikan seluruh sistem halaqah dengan kolej tentera.", isCorrect: false, rationale: "Salah. Keharmonian pusat pengajian tetap dikekalkan." }
+                ],
+                hint: "Insentif berbentuk logam berharga diberikan kepada pengarang buku."
+            },
+            {
+                question: "Kesan terbesar penyebaran sains dan falsafah Islam terhadap perkembangan tamadun Eropah ialah...",
+                options: [
+                    { text: "Meluasnya pengaruh tulisan jawi di sekolah-sekolah England.", isCorrect: false, rationale: "Salah. Walaupun ilmu mengalir, tulisan jawi tidak dijadikan kurikulum di England." },
+                    { text: "Membantu Eropah keluar dari Zaman Gelap menuju Zaman Renaissance (Zaman Pencerahan).", isCorrect: true, rationale: "Betul! Pemikiran logik dan rasional yang diimport dari Andalus mencetuskan kesedaran intelek moden Barat." },
+                    { text: "Menyekat sepenuhnya sebarang aktiviti penjelajahan laut.", isCorrect: false, rationale: "Salah. Alat seperti astrolab dan kompas daripada dunia Islam membantu Era Penjelajahan Barat." },
+                    { text: "Kemusnahan seluruh industri penterjemahan tempatan.", isCorrect: false, rationale: "Salah. Industri tersebut sebaliknya berkembang megah." }
+                ],
+                hint: "Fasa pencerahan sains barat selepas kegelapan pertengahan."
+            },
+            {
+                question: "Apakah kaedah yang diperkenalkan oleh pemerintah Abbasiyah untuk memperkasakan peranan masjid sebagai pusat ilmu?",
+                options: [
+                    { text: "Membina kubu pertahanan askar di dalam masjid.", isCorrect: false, rationale: "Masjid dikekalkan sebagai institusi keagamaan dan keilmuan sosial." },
+                    { text: "Mewujudkan halaqah pengajian bersistem seperti Madrasah al-Quran dan al-Hadith.", isCorrect: true, rationale: "Betul! Sistem halaqah ini menyusun kaedah penyampaian ilmu secara bersemuka." },
+                    { text: "Melarang sebarang bentuk kajian sains dijalankan di bandar.", isCorrect: false, rationale: "Salah. Kajian sains digalakkan seiring perkembangan intelek." },
+                    { text: "Menyerahkan pentadbiran masjid kepada empayar asing.", isCorrect: false, rationale: "Salah. Khalifah mengawal selia dengan bantuan ulama berwibawa." }
+                ],
+                hint: "Sistem pengajian di mana penuntut mengelilingi syeikh guru."
+            }
+        ];
+
+
+        // --- 2. APP STATE VARIABLES ---
+        let appState = {
+            currentTab: 'dashboard',
+            modulesVisited: new Set(['dashboard']),
+            
+            // Flashcard State
+            currentTermIndex: 0,
+            isTermCardFlipped: false,
+
+            // Matching Game State
+            selectedScholarId: null,
+            selectedContributionId: null,
+            completedMatchesCount: 0,
+
+            // Drag and Drop Sorting State
+            sortingItems: [...sortingItemsData],
+            sortedItems: { baghdad: [], cordoba: [] },
+            selectedItemForTapCategorize: null,
+
+            // MCQ State
+            quizCurrentIndex: 0,
+            quizScore: 0,
+            quizSelectedOptionIndex: null,
+
+            // KBAT State
+            kbatCompleted: false,
+            kbatScore: 0
+        };
+
+        // --- 3. HELPER TOAST SYSTEM ---
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('custom-toast');
+            const toastMessage = document.getElementById('toast-message');
+            const toastTitle = document.getElementById('toast-title');
+            const iconWrapper = document.getElementById('toast-icon-wrapper');
+            
+            // Set message and style
+            toastMessage.innerText = message;
+            if (type === 'success') {
+                toastTitle.innerText = "Berhasil";
+                toastTitle.className = "font-bold text-sm text-emerald-400 uppercase";
+                toast.className = "fixed top-5 right-5 z-[9999] transform translate-y-0 opacity-100 transition-all duration-500 ease-out max-w-sm w-full bg-slate-900 border-2 border-emerald-500 p-4 rounded-xl shadow-lg flex items-center gap-3";
+                iconWrapper.className = "w-10 h-10 rounded-lg flex items-center justify-center bg-emerald-500/10 text-emerald-400 text-lg";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else if (type === 'error') {
+                toastTitle.innerText = "Perhatian";
+                toastTitle.className = "font-bold text-sm text-red-400 uppercase";
+                toast.className = "fixed top-5 right-5 z-[9999] transform translate-y-0 opacity-100 transition-all duration-500 ease-out max-w-sm w-full bg-slate-900 border-2 border-red-500 p-4 rounded-xl shadow-lg flex items-center gap-3";
+                iconWrapper.className = "w-10 h-10 rounded-lg flex items-center justify-center bg-red-500/10 text-red-400 text-lg";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            } else {
+                toastTitle.innerText = "Panduan";
+                toastTitle.className = "font-bold text-sm text-islamic-gold uppercase";
+                toast.className = "fixed top-5 right-5 z-[9999] transform translate-y-0 opacity-100 transition-all duration-500 ease-out max-w-sm w-full bg-slate-900 border-2 border-islamic-gold p-4 rounded-xl shadow-lg flex items-center gap-3";
+                iconWrapper.className = "w-10 h-10 rounded-lg flex items-center justify-center bg-islamic-gold/10 text-islamic-gold text-lg";
+                iconWrapper.innerHTML = '<i class="fa-solid fa-info-circle"></i>';
+            }
+
+            // Animate In and then out
+            setTimeout(() => {
+                toast.classList.remove('translate-y-[-100px]', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-100px]', 'opacity-0');
+            }, 4000);
+        }
+
+        // --- 4. NAVIGATION MODULE ---
+        function switchTab(tabId) {
+            appState.currentTab = tabId;
+            appState.modulesVisited.add(tabId);
+            
+            // Hide all tab views
+            document.querySelectorAll('.tab-view').forEach(view => {
+                view.classList.add('hidden');
+            });
+            
+            // Deactivate navigation bar styles
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 text-slate-300 hover:text-white";
+            });
+            
+            // Show selected view
+            document.getElementById(`view-${tabId}`).classList.remove('hidden');
+            
+            // Highlight selected tab button
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            if (activeBtn) {
+                activeBtn.className = "tab-btn px-3 py-1.5 rounded-lg text-xs font-bold transition-all duration-300 flex items-center gap-1.5 bg-islamic-gold text-islamic-deep shadow-md font-sans";
+            }
+
+            // Initialize views uniquely if required
+            if (tabId === 'kad-imbas') {
+                resetTermCard();
+            } else if (tabId === 'padanan') {
+                initMatchingGame();
+            } else if (tabId === 'seret-lepas') {
+                initSortingGame();
+            } else if (tabId === 'kuiz') {
+                initQuizGame();
+            }
+
+            updateDashboardAnalytics();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- 5. PROGRESSIVE ANALYTICS SYSTEM ---
+        function updateDashboardAnalytics() {
+            // Count unique main activities visited
+            const totalModules = 6; // exclude dashboard from counts
+            const activities = ['garis-masa', 'peta', 'kad-imbas', 'padanan', 'seret-lepas', 'kuiz', 'kbat'];
+            let visitedCount = 0;
+            activities.forEach(act => {
+                if (appState.modulesVisited.has(act)) visitedCount++;
+            });
+            
+            document.getElementById('dash-modules-count').innerText = `${visitedCount}/${activities.length}`;
+            const modulePercent = (visitedCount / activities.length) * 100;
+            document.getElementById('dash-modules-bar').style.width = `${modulePercent}%`;
+
+            // Calculate overall mastery score
+            let taskCompletionProgress = 0;
+            
+            // Part 1: Visited tabs (up to 30%)
+            taskCompletionProgress += (visitedCount / activities.length) * 30;
+
+            // Part 2: Matching completed (up to 20%)
+            if (appState.completedMatchesCount >= scholarsData.length) {
+                taskCompletionProgress += 20;
+            } else {
+                taskCompletionProgress += (appState.completedMatchesCount / scholarsData.length) * 20;
+            }
+
+            // Part 3: Categorization sorted (up to 20%)
+            const totalSorted = appState.sortedItems.baghdad.length + appState.sortedItems.cordoba.length;
+            if (totalSorted >= sortingItemsData.length) {
+                taskCompletionProgress += 20;
+            } else {
+                taskCompletionProgress += (totalSorted / sortingItemsData.length) * 20;
+            }
+
+            // Part 4: Quiz Score (up to 15%)
+            if (appState.quizCurrentIndex > 0) {
+                taskCompletionProgress += (appState.quizScore / quizQuestionsData.length) * 15;
+            }
+            
+            // Part 5: KBAT score (up to 15%)
+            if (appState.kbatCompleted) {
+                taskCompletionProgress += (appState.kbatScore / 4) * 15;
+            }
+
+            taskCompletionProgress = Math.min(100, Math.round(taskCompletionProgress));
+
+            // Dashboard progress Ring animation update
+            const ring = document.getElementById('dash-progress-ring');
+            const ringText = document.getElementById('dash-progress-text');
+            // Radius=45, Circumference = 2 * PI * r = 282.74
+            const circ = 282.74;
+            const offset = circ - (taskCompletionProgress / 100) * circ;
+            ring.style.strokeDashoffset = offset;
+            ringText.innerText = `${taskCompletionProgress}%`;
+
+            // Dynamic encouraging text on dashboard based on progress
+            const detailLabel = document.getElementById('dash-progress-detail');
+            if (taskCompletionProgress === 100) {
+                detailLabel.innerText = "Cemerlang! Penguasaan khazanah ilmu anda sudah sempurna (100%).";
+                detailLabel.className = "text-[11px] text-emerald-400 mt-3 font-semibold";
+            } else if (taskCompletionProgress >= 70) {
+                detailLabel.innerText = "Hebat! Anda bersedia meraih gred tertinggi dalam STPM.";
+                detailLabel.className = "text-[11px] text-islamic-gold mt-3 font-medium";
+            } else if (taskCompletionProgress >= 40) {
+                detailLabel.innerText = "Usaha diteruskan! Teroka lagi modul mencabar.";
+                detailLabel.className = "text-[11px] text-yellow-300 mt-3";
+            } else {
+                detailLabel.innerText = "Mulakan langkah dengan melawat modul garis masa dan peta ilmu.";
+                detailLabel.className = "text-[11px] text-slate-400 mt-3";
+            }
+
+            // Update individual dashboard widget sub-stats
+            const dashQuizScore = document.getElementById('dash-quiz-score');
+            const dashQuizFeedback = document.getElementById('dash-quiz-feedback');
+            const dashQuizBar = document.getElementById('dash-quiz-bar');
+            if (appState.quizCurrentIndex > 0 || appState.quizScore > 0) {
+                dashQuizScore.innerText = `${appState.quizScore}/${quizQuestionsData.length}`;
+                const quizPct = (appState.quizScore / quizQuestionsData.length) * 100;
+                dashQuizBar.style.width = `${quizPct}%`;
+                dashQuizFeedback.innerText = quizPct >= 80 ? "Cemerlang! Standard Gred A." : "Teruskan latihan meningkatkan skor.";
+            }
+
+            const dashKbatScore = document.getElementById('dash-kbat-score');
+            const dashKbatFeedback = document.getElementById('dash-kbat-feedback');
+            const dashKbatBar = document.getElementById('dash-kbat-bar');
+            if (appState.kbatCompleted) {
+                dashKbatScore.innerText = `${appState.kbatScore}/4`;
+                const kbatPct = (appState.kbatScore / 4) * 100;
+                dashKbatBar.style.width = `${kbatPct}%`;
+                dashKbatFeedback.innerText = appState.kbatScore === 4 ? "Jawapan kritis bertaraf dunia!" : "Skor baik, cuba asah huraian lagi.";
+            }
+        }
+
+
+        // --- 6. GEOGRAPHIC MAP MODULE ---
+        function showMapDetail(locationKey) {
+            const data = mapData[locationKey];
+            if (!data) return;
+
+            document.getElementById('map-detail-emoji').innerText = data.emoji;
+            document.getElementById('map-detail-title').innerText = data.title;
+            document.getElementById('map-detail-desc').innerText = data.desc;
+            document.getElementById('map-detail-syllabus').innerText = data.syllabus;
+
+            showToast(`Lokasi Terpilih: ${data.title}`, 'info');
+        }
+
+
+        // --- 7. TERMINOLOGY FLASHCARDS MODULE ---
+        function resetTermCard() {
+            appState.currentTermIndex = 0;
+            appState.isTermCardFlipped = false;
+            updateTermCardUI();
+        }
+
+        function updateTermCardUI() {
+            const card = termsData[appState.currentTermIndex];
+            const inner = document.getElementById('term-card-inner');
+            
+            // Turn back face down first
+            inner.classList.remove('rotate-y-180');
+            appState.isTermCardFlipped = false;
+
+            // Load textual data inside a slight transition delay to prevent visual jumping
+            setTimeout(() => {
+                document.getElementById('term-index-label').innerText = `KAD ISTILAH ${appState.currentTermIndex + 1} DARI ${termsData.length}`;
+                document.getElementById('term-title-front').innerText = card.title;
+                document.getElementById('term-desc-back').innerText = card.desc;
+                document.getElementById('term-counter').innerText = `${appState.currentTermIndex + 1} / ${termsData.length}`;
+                
+                // Icon update
+                const iconElement = document.getElementById('term-icon');
+                iconElement.innerHTML = `<i class="fa-solid ${card.icon}"></i>`;
+            }, 150);
+        }
+
+        function flipTermCard() {
+            const inner = document.getElementById('term-card-inner');
+            appState.isTermCardFlipped = !appState.isTermCardFlipped;
+            if (appState.isTermCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextTermCard() {
+            if (appState.currentTermIndex < termsData.length - 1) {
+                appState.currentTermIndex++;
+            } else {
+                appState.currentTermIndex = 0; // wrap around
+            }
+            updateTermCardUI();
+        }
+
+        function prevTermCard() {
+            if (appState.currentTermIndex > 0) {
+                appState.currentTermIndex--;
+            } else {
+                appState.currentTermIndex = termsData.length - 1; // wrap around
+            }
+            updateTermCardUI();
+        }
+
+
+        // --- 8. SCHOLAR MATCHING MODULE ---
+        let matchState = {
+            completedPairs: new Set(),
+            selectedScholar: null,
+            selectedContribution: null
+        };
+
+        function resetMatchingGame() {
+            matchState.completedPairs.clear();
+            matchState.selectedScholar = null;
+            matchState.selectedContribution = null;
+            appState.completedMatchesCount = 0;
+            initMatchingGame();
+            showToast("Padanan tokoh berjaya dikosongkan.", "info");
+        }
+
+        function initMatchingGame() {
+            const leftCol = document.getElementById('matching-left-col');
+            const rightCol = document.getElementById('matching-right-col');
+            
+            leftCol.innerHTML = '';
+            rightCol.innerHTML = '';
+
+            document.getElementById('matching-status').innerText = "Sila pilih tokoh pertama";
+            document.getElementById('matching-status').className = "text-islamic-gold";
+
+            // Shuffle matching pairs uniquely to make it interesting
+            const scholarsShuffled = [...scholarsData].sort(() => Math.random() - 0.5);
+            const contributionsShuffled = [...scholarsData].sort(() => Math.random() - 0.5);
+
+            // Populate left column
+            scholarsShuffled.forEach(item => {
+                const isMatched = matchState.completedPairs.has(item.id);
+                const btn = document.createElement('button');
+                btn.id = `match-left-${item.id}`;
+                btn.disabled = isMatched;
+                
+                btn.className = isMatched 
+                    ? "w-full text-left p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/20 text-emerald-400 flex items-center justify-between cursor-not-allowed text-xs font-semibold"
+                    : "w-full text-left p-4 rounded-xl border border-islamic-gold/20 bg-islamic-deep hover:bg-slate-800 transition text-xs font-bold text-white flex items-center justify-between shadow-sm focus:ring-1 focus:ring-islamic-gold";
+                
+                btn.onclick = () => selectLeftMatching(item.id);
+                btn.innerHTML = `
+                    <span>${item.name}</span>
+                    <span class="text-xs">${isMatched ? '✅ Dipadankan' : '🔍 Pilih'}</span>
+                `;
+                leftCol.appendChild(btn);
+            });
+
+            // Populate right column
+            contributionsShuffled.forEach(item => {
+                const isMatched = matchState.completedPairs.has(item.id);
+                const btn = document.createElement('button');
+                btn.id = `match-right-${item.id}`;
+                btn.disabled = isMatched;
+
+                btn.className = isMatched 
+                    ? "w-full text-left p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/20 text-emerald-400 text-xs cursor-not-allowed"
+                    : "w-full text-left p-4 rounded-xl border border-islamic-gold/20 bg-islamic-deep hover:bg-slate-800 transition text-xs text-slate-300 leading-relaxed shadow-sm focus:ring-1 focus:ring-islamic-gold";
+
+                btn.onclick = () => selectRightMatching(item.id);
+                btn.innerText = item.text;
+                rightCol.appendChild(btn);
+            });
+        }
+
+        function selectLeftMatching(scholarId) {
+            // Remove previous active outline
+            if (matchState.selectedScholar) {
+                const prev = document.getElementById(`match-left-${matchState.selectedScholar}`);
+                if (prev) prev.classList.remove('border-amber-500', 'bg-amber-950/30');
+            }
+
+            matchState.selectedScholar = scholarId;
+            const current = document.getElementById(`match-left-${scholarId}`);
+            if (current) current.classList.add('border-amber-500', 'bg-amber-950/30');
+
+            document.getElementById('matching-status').innerText = "Tokoh terpilih. Sila ketik sumbangannya di kanan.";
+            document.getElementById('matching-status').className = "text-yellow-400";
+
+            evaluateActiveMatch();
+        }
+
+        function selectRightMatching(contributionId) {
+            // Remove previous active outline
+            if (matchState.selectedContribution) {
+                const prev = document.getElementById(`match-right-${matchState.selectedContribution}`);
+                if (prev) prev.classList.remove('border-amber-500', 'bg-amber-950/30');
+            }
+
+            matchState.selectedContribution = contributionId;
+            const current = document.getElementById(`match-right-${contributionId}`);
+            if (current) current.classList.add('border-amber-500', 'bg-amber-950/30');
+
+            evaluateActiveMatch();
+        }
+
+        function evaluateActiveMatch() {
+            if (!matchState.selectedScholar || !matchState.selectedContribution) return;
+
+            if (matchState.selectedScholar === matchState.selectedContribution) {
+                // Correct Match
+                const matchedId = matchState.selectedScholar;
+                matchState.completedPairs.add(matchedId);
+                appState.completedMatchesCount = matchState.completedPairs.size;
+
+                showToast("Tahniah! Padanan tokoh sejarah adalah tepat.", "success");
+
+                // Clear selection states
+                matchState.selectedScholar = null;
+                matchState.selectedContribution = null;
+
+                // Refresh layout structure with matched items locked down
+                initMatchingGame();
+                updateDashboardAnalytics();
+            } else {
+                // Failed Match
+                showToast("Padanan kurang tepat. Sila analisis semula sumbangan tokoh tersebut.", "error");
+
+                // Reset specific elements visually
+                const sEl = document.getElementById(`match-left-${matchState.selectedScholar}`);
+                const cEl = document.getElementById(`match-right-${matchState.selectedContribution}`);
+                if (sEl) sEl.classList.remove('border-amber-500', 'bg-amber-950/30');
+                if (cEl) cEl.classList.remove('border-amber-500', 'bg-amber-950/30');
+
+                matchState.selectedScholar = null;
+                matchState.selectedContribution = null;
+                document.getElementById('matching-status').innerText = "Gagal. Sila pilih tokoh semula.";
+                document.getElementById('matching-status').className = "text-red-400 font-bold";
+            }
+        }
+
+
+        // --- 9. CATEGORIZATION MODULE ---
+        function resetSortingGame() {
+            appState.sortedItems = { baghdad: [], cordoba: [] };
+            appState.selectedItemForTapCategorize = null;
+            document.getElementById('sorting-feedback').innerText = "Belum ada penyelesaian disahkan.";
+            initSortingGame();
+            showToast("Kategorisasi berjaya dikosongkan.", "info");
+        }
+
+        function initSortingGame() {
+            const container = document.getElementById('drag-items-container');
+            container.innerHTML = '';
+
+            // Render remaining unsorted items
+            const allCategorizedIds = [...appState.sortedItems.baghdad, ...appState.sortedItems.cordoba].map(i => i.id);
+            const remaining = sortingItemsData.filter(item => !allCategorizedIds.includes(item.id));
+
+            if (remaining.length === 0) {
+                document.getElementById('sorting-feedback').innerText = "Syabas! Kesemua fakta sejarah berjaya dikelaskan secara tepat.";
+                document.getElementById('sorting-feedback').className = "text-xs text-emerald-400 font-bold";
+            } else {
+                document.getElementById('sorting-feedback').innerText = `${remaining.length} item belum dikelaskan.`;
+                document.getElementById('sorting-feedback').className = "text-xs text-slate-300";
+            }
+
+            remaining.forEach(item => {
+                const el = document.createElement('div');
+                el.id = item.id;
+                el.draggable = true;
+                el.ondragstart = (e) => handleDragStart(e, item.id);
+                el.onclick = (e) => {
+                    e.stopPropagation();
+                    selectItemForTap(item.id);
+                };
+                
+                el.className = "px-4 py-2 bg-islamic-deep hover:bg-slate-800 border-2 border-islamic-gold/40 text-white rounded-xl text-xs font-bold cursor-pointer transition shadow-sm hover:scale-105 active:scale-95";
+                
+                // Highlight if selected for tapping categorization (mobile support)
+                if (appState.selectedItemForTapCategorize === item.id) {
+                    el.className += " ring-2 ring-amber-500 bg-amber-950/40";
+                }
+
+                el.innerText = item.text;
+                container.appendChild(el);
+            });
+
+            // Re-render drop contents
+            renderZoneContent('baghdad');
+            renderZoneContent('cordoba');
+        }
+
+        function selectItemForTap(itemId) {
+            appState.selectedItemForTapCategorize = itemId;
+            initSortingGame();
+            showToast("Item dipilih. Sila ketik zon sasaran di bawah untuk mengelaskannya.", "info");
+        }
+
+        function handleZoneTap(zoneKey) {
+            if (!appState.selectedItemForTapCategorize) return;
+            moveItemToZone(appState.selectedItemForTapCategorize, zoneKey);
+            appState.selectedItemForTapCategorize = null;
+        }
+
+        function handleDragStart(event, itemId) {
+            event.dataTransfer.setData("text/plain", itemId);
+        }
+
+        function allowDrop(event) {
+            event.preventDefault();
+        }
+
+        function handleDrop(event, zoneKey) {
+            event.preventDefault();
+            const itemId = event.dataTransfer.getData("text/plain");
+            if (itemId) {
+                moveItemToZone(itemId, zoneKey);
+            }
+        }
+
+        function moveItemToZone(itemId, zoneKey) {
+            const definition = sortingItemsData.find(i => i.id === itemId);
+            if (!definition) return;
+
+            if (definition.category === zoneKey) {
+                // Correct Drop!
+                appState.sortedItems[zoneKey].push(definition);
+                showToast(`Tepat! ${definition.text} diletakkan di bawah ${zoneKey === 'baghdad' ? 'Baghdad' : 'Cordoba'}.`, 'success');
+                initSortingGame();
+                updateDashboardAnalytics();
+            } else {
+                // Incorrect Drop!
+                showToast(`Salah klasifikasi! Sila teliti semula sejarah bagi ${definition.text}.`, 'error');
+            }
+        }
+
+        function renderZoneContent(zoneKey) {
+            const zoneContainer = document.getElementById(`drop-content-${zoneKey}`);
+            zoneContainer.innerHTML = '';
+            
+            appState.sortedItems[zoneKey].forEach(item => {
+                const badge = document.createElement('span');
+                badge.className = "px-3 py-1 bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 rounded-lg text-[11px] font-bold shadow-sm";
+                badge.innerText = `✓ ${item.text}`;
+                zoneContainer.appendChild(badge);
+            });
+        }
+
+
+        // --- 10. MULTIPLE CHOICE QUIZ (MCQ) MODULE ---
+        function resetQuizGame() {
+            appState.quizCurrentIndex = 0;
+            appState.quizScore = 0;
+            appState.quizSelectedOptionIndex = null;
+            
+            document.getElementById('quiz-board').classList.remove('hidden');
+            document.getElementById('quiz-results-card').classList.add('hidden');
+            
+            initQuizGame();
+        }
+
+        function initQuizGame() {
+            const questionData = quizQuestionsData[appState.quizCurrentIndex];
+            appState.quizSelectedOptionIndex = null;
+
+            // Header state updates
+            document.getElementById('quiz-step-label').innerText = `SOALAN ${appState.quizCurrentIndex + 1} DARI ${quizQuestionsData.length}`;
+            document.getElementById('quiz-score-realtime').innerText = `Skor: ${appState.quizScore}`;
+
+            // Progress bar mapping
+            const pct = ((appState.quizCurrentIndex + 1) / quizQuestionsData.length) * 100;
+            document.getElementById('quiz-progress-line').style.width = `${pct}%`;
+
+            // Question fields
+            document.getElementById('quiz-question-text').innerText = questionData.question;
+            document.getElementById('quiz-hint-text').innerText = questionData.hint;
+
+            // Reset dynamic states
+            document.getElementById('quiz-rationale-box').classList.add('hidden');
+            document.getElementById('quiz-hint-drawer').classList.add('hidden');
+            document.getElementById('quiz-btn-action').disabled = true;
+
+            // Render options grid
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            optionsGrid.innerHTML = '';
+
+            questionData.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-4 rounded-xl border border-islamic-gold/20 bg-islamic-navy/50 hover:bg-slate-800 transition text-xs font-semibold text-slate-100 flex items-start gap-3 group focus:outline-none";
+                btn.onclick = () => selectQuizOption(idx);
+
+                const alphabet = ['A', 'B', 'C', 'D'][idx];
+                btn.innerHTML = `
+                    <span class="flex-shrink-0 w-6 h-6 rounded-lg bg-islamic-deep border border-islamic-gold/30 text-islamic-gold text-[11px] font-black flex items-center justify-center group-hover:border-white transition">
+                        ${alphabet}
+                    </span>
+                    <span class="flex-grow pt-0.5 leading-relaxed">${opt.text}</span>
+                `;
+
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function selectQuizOption(optionIndex) {
+            // Lock option selecting after choice is made once
+            if (appState.quizSelectedOptionIndex !== null) return;
+
+            appState.quizSelectedOptionIndex = optionIndex;
+            const questionData = quizQuestionsData[appState.quizCurrentIndex];
+            const choice = questionData.options[optionIndex];
+            const isCorrect = choice.isCorrect;
+
+            if (isCorrect) {
+                appState.quizScore++;
+            }
+
+            // Realtime visualization of the selected and correct options
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            const buttons = optionsGrid.children;
+
+            questionData.options.forEach((opt, idx) => {
+                const btn = buttons[idx];
+                const badge = btn.querySelector('span');
+
+                // Disable normal hovering state transitions
+                btn.classList.remove('hover:bg-slate-800');
+
+                if (opt.isCorrect) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-950/20 text-emerald-300 text-xs font-semibold flex items-start gap-3";
+                    badge.className = "flex-shrink-0 w-6 h-6 rounded-lg bg-emerald-500 text-slate-900 text-[11px] font-black flex items-center justify-center";
+                } else if (idx === optionIndex) {
+                    btn.className = "w-full text-left p-4 rounded-xl border-2 border-red-500 bg-red-950/20 text-red-300 text-xs font-semibold flex items-start gap-3";
+                    badge.className = "flex-shrink-0 w-6 h-6 rounded-lg bg-red-500 text-white text-[11px] font-black flex items-center justify-center";
+                } else {
+                    btn.style.opacity = '0.3';
+                }
+            });
+
+            // Show rationale feedback box immediately
+            const rationaleBox = document.getElementById('quiz-rationale-box');
+            const badge = document.getElementById('rationale-grade-badge');
+            const text = document.getElementById('quiz-rationale-text');
+
+            rationaleBox.classList.remove('hidden');
+            text.innerText = choice.rationale;
+
+            if (isCorrect) {
+                badge.innerText = "Jawapan Tepat";
+                badge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded bg-emerald-500 text-islamic-deep uppercase";
+                showToast("Tahniah! Jawapan anda cemerlang.", "success");
+            } else {
+                badge.innerText = "Kurang Tepat";
+                badge.className = "text-[10px] font-bold px-2.5 py-0.5 rounded bg-red-500 text-white uppercase";
+                showToast("Fakta sejarah kurang tepat. Sila baca ulasan.", "error");
+            }
+
+            // Enable action button
+            document.getElementById('quiz-btn-action').disabled = false;
+            document.getElementById('quiz-score-realtime').innerText = `Skor: ${appState.quizScore}`;
+        }
+
+        function toggleQuizHint() {
+            if (appState.quizSelectedOptionIndex !== null) return; // ignore if already selected
+            const drawer = document.getElementById('quiz-hint-drawer');
+            drawer.classList.toggle('hidden');
+        }
+
+        function handleQuizNext() {
+            if (appState.quizCurrentIndex < quizQuestionsData.length - 1) {
+                appState.quizCurrentIndex++;
+                initQuizGame();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-board').classList.add('hidden');
+            document.getElementById('quiz-results-card').classList.remove('hidden');
+
+            document.getElementById('quiz-results-score').innerText = `${appState.quizScore} / ${quizQuestionsData.length}`;
+
+            // Set contextual score messages
+            const msgEl = document.getElementById('quiz-results-feedback');
+            const pct = (appState.quizScore / quizQuestionsData.length) * 100;
+            if (pct >= 80) {
+                msgEl.innerText = "Syabas! Anda membuktikan penguasaan fakta bertaraf Skor A dalam STPM.";
+                msgEl.className = "text-xs text-emerald-400 font-bold mt-2";
+            } else if (pct >= 50) {
+                msgEl.innerText = "Usaha yang baik. Cuba ulangkan pembacaan nota dan kad imbas sebelum mencuba lagi.";
+                msgEl.className = "text-xs text-yellow-300 font-medium mt-2";
+            } else {
+                msgEl.innerText = "Jangan berputus asa. Ulangi latih tubi secara konsisten untuk mengukuhkan memori akademik.";
+                msgEl.className = "text-xs text-red-400 font-medium mt-2";
+            }
+
+            updateDashboardAnalytics();
+        }
+
+
+        // --- 11. KBAT CRITICAL ESSAY MODULE ---
+        const kbatKeywords = {
+            hikmah: { id: "kw-hikmah", pattern: /(baitul\s*hikmah|gedung\s*ilmu|perpustakaan)/gi },
+            penterjemahan: { id: "kw-penterjemahan", pattern: /(penterjemahan|menterjemah|terjemah)/gi },
+            asimilasi: { id: "kw-asimilasi", pattern: /(asimilasi|masyarakat\s*majmuk|campuran\s*budaya)/gi },
+            sina: { id: "kw-sina", pattern: /(ibnu\s*sina|qanun|perubatan)/gi },
+            barat: { id: "kw-barat", pattern: /(eropah|barat|kristian)/gi },
+            renaissance: { id: "kw-renaissance", pattern: /(renaissance|pencerahan|zaman\s*gelap)/gi }
+        };
+
+        // Watch textarea inputs to dynamically light up matches keywords
+        document.getElementById('kbat-input-text').addEventListener('input', function(e) {
+            const text = e.target.value;
+            
+            // Count words
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            document.getElementById('kbat-char-counter').innerText = `${words} perkataan`;
+
+            // Evaluate keyword illumination
+            Object.keys(kbatKeywords).forEach(key => {
+                const kw = kbatKeywords[key];
+                const element = document.getElementById(kw.id);
+                if (text.match(kw.pattern)) {
+                    element.className = "text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold";
+                } else {
+                    element.className = "text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent";
+                }
+            });
+        });
+
+        function clearKbat() {
+            document.getElementById('kbat-input-text').value = '';
+            document.getElementById('kbat-char-counter').innerText = '0 perkataan';
+            document.getElementById('kbat-feedback-card').classList.add('hidden');
+            
+            Object.keys(kbatKeywords).forEach(key => {
+                document.getElementById(kbatKeywords[key].id).className = "text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400 border border-transparent";
+            });
+
+            appState.kbatCompleted = false;
+            appState.kbatScore = 0;
+            updateDashboardAnalytics();
+            showToast("Cabaran KBAT berjaya dikosongkan.", "info");
+        }
+
+        function evaluateKbat() {
+            const text = document.getElementById('kbat-input-text').value.trim();
+            const words = text === '' ? 0 : text.split(/\s+/).length;
+
+            if (words < 15) {
+                showToast("Sila tulis ulasan analisis KBAT yang lebih menyeluruh (minima 15 perkataan).", "error");
+                return;
+            }
+
+            // Calculate score based on keyword match hits and length
+            let matchedCount = 0;
+            Object.keys(kbatKeywords).forEach(key => {
+                if (text.match(kbatKeywords[key].pattern)) matchedCount++;
+            });
+
+            // Score logic matching STPM 4 mark scheme
+            let finalScore = 1; // baseline for effort
+            if (words >= 35 && matchedCount >= 2) finalScore = 2;
+            if (words >= 45 && matchedCount >= 4) finalScore = 3;
+            if (words >= 55 && matchedCount >= 5) finalScore = 4;
+
+            appState.kbatCompleted = true;
+            appState.kbatScore = finalScore;
+
+            // Display Feedback elements
+            const card = document.getElementById('kbat-feedback-card');
+            const badge = document.getElementById('kbat-grade-badge');
+            const feedbackText = document.getElementById('kbat-feedback-message');
+
+            card.classList.remove('hidden');
+            badge.innerText = `${finalScore} / 4 MARKAH`;
+
+            if (finalScore === 4) {
+                badge.className = "px-2.5 py-1 bg-emerald-500 text-slate-950 font-black text-xs rounded-lg";
+                feedbackText.innerText = "Cemerlang! Jawapan anda sangat komprehensif. Anda menghubungkan peranan Baitul Hikmah, asimilasi kepakaran, tokoh-tokoh saintis Islam (Ibnu Sina/Ibnu Rushd) dan impak penyebarannya yang melahirkan Zaman Renaissance di Eropah secara logik.";
+                showToast("Analisis KBAT Gred A berjaya dicatatkan!", "success");
+            } else if (finalScore === 3) {
+                badge.className = "px-2.5 py-1 bg-amber-500 text-slate-950 font-black text-xs rounded-lg";
+                feedbackText.innerText = "Sangat Baik! Anda menggunakan pelbagai kata kunci sejarah yang relevan. Cuba panjangkan lagi ulasan bagi memperjelaskan kesan pemindahan teknologi secara meluas demi meraih markah bonus penuh.";
+                showToast("Analisis KBAT Baik dicatatkan.", "info");
+            } else {
+                badge.className = "px-2.5 py-1 bg-red-500 text-white font-black text-xs rounded-lg";
+                feedbackText.innerText = "Penyelesaian minima dicapai. Analisis anda masih agak umum. Sila lengkapkan huraian dengan menyertakan nama institusi (Baitul Hikmah), nama tokoh saintis terkemuka dan gunakan perkataan asimilasi geografi.";
+                showToast("Analisis KBAT direkodkan. Cuba tingkatkan kosa kata.", "info");
+            }
+
+            updateDashboardAnalytics();
+            
+            // Scroll dynamically to result review card
+            card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+
+        // --- 12. BOOTSTRAPPING WINDOW INITIALIZATION ---
+        window.onload = function() {
+            // Kickstart Dashboard
+            switchTab('dashboard');
+            updateDashboardAnalytics();
+        };
+    </script>
+</body>
+</html>
